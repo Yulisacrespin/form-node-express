@@ -1,0 +1,121 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3><%= persona ? 'Editar Persona' : 'Nueva Persona' %></h3>
+      </div>
+      <div class="card-body">
+        <% if (errors.length > 0) { %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form action="<%= persona ? `/editar/${persona.id}?_method=PUT` : '/crear' %>" method="POST" id="personaForm" novalidate>
+          <div class="mb-3">
+            <label for="dni" class="form-label">DNI *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="dni" 
+              name="dni" 
+              value="<%= persona ? persona.dni : '' %>"
+              required
+            >
+            <div class="invalid-feedback">
+              El DNI debe ser numérico y tener entre 7 y 10 dígitos.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="nombres" class="form-label">Nombres *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="nombres" 
+              name="nombres" 
+              value="<%= persona ? persona.nombres : '' %>"
+              required
+            >
+            <div class="invalid-feedback">
+              Los nombres solo deben contener letras (mínimo 2 caracteres).
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="apellidos" class="form-label">Apellidos *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="apellidos" 
+              name="apellidos" 
+              value="<%= persona ? persona.apellidos : '' %>"
+              required
+            >
+            <div class="invalid-feedback">
+              Los apellidos solo deben contener letras (mínimo 2 caracteres).
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento *</label>
+            <input 
+              type="date" 
+              class="form-control" 
+              id="fechaNacimiento" 
+              name="fechaNacimiento" 
+              value="<%= persona ? persona.fechaNacimiento : '' %>"
+              required
+            >
+            <div class="invalid-feedback">
+              La fecha de nacimiento debe ser anterior a hoy.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="genero" class="form-label">Género *</label>
+            <select class="form-select" id="genero" name="genero" required>
+              <option value="">Seleccionar...</option>
+              <option value="M" <%= persona && persona.genero === 'M' ? 'selected' : '' %>>Masculino</option>
+              <option value="F" <%= persona && persona.genero === 'F' ? 'selected' : '' %>>Femenino</option>
+              <option value="O" <%= persona && persona.genero === 'O' ? 'selected' : '' %>>Otro</option>
+            </select>
+            <div class="invalid-feedback">
+              Debe seleccionar un género.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="ciudad" class="form-label">Ciudad *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="ciudad" 
+              name="ciudad" 
+              value="<%= persona ? persona.ciudad : '' %>"
+              required
+            >
+            <div class="invalid-feedback">
+              La ciudad es obligatoria.
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <%= persona ? 'Actualizar' : 'Guardar' %>
+            </button>
+            <a href="/" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
